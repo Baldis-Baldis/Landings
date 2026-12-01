@@ -1,6 +1,6 @@
 const T={
- cs:{title:'Kde jsem přistál',of:'z',onMap:'na mapě',countTitle:(n,t)=>`${n} přistání z ${t} letišť na mapě`,elsewhere:n=>`+${n} jinde`,elsewhereTitle:n=>`${n} přistání u letišť v zemích, které nejsou zobrazené. Otevřít výběr zemí.`,ccLandings:n=>`${n} přistání`,all:'Vše',icaoOnly:'Jen ICAO letiště',slzOnly:'Jen SLZ plochy',customOnly:'Jen vlastní plochy',doneOnly:'Přistál jsem',todoOnly:'Ještě ne',icao:'ICAO letiště',slz:'SLZ / UL plocha',custom:'Vlastní / neveřejná',landed:'Přistál jsem',export:'Záloha do souboru (export)',import:'Načíst zálohu ze souboru (import)',search:'Hledat název nebo kód (LKPR, Kunovice…)',here:'Přistál jsem tady',note:'Poznámka',saved:'Uloženo',imported:'Import hotov',importedAccount:a=>`Převedeno: přistání ${a.landings}, příznaky ${a.flags}, fotky ${a.photos}, plochy ${a.strips}`,bad:'Neplatný soubor',addTitle:'Přidat vlastní plochu',addHint:'Klepnutím na mapu umísti novou plochu, pak ji doplň.',addName:'Název plochy:',addNoName:'Přidání zrušeno – chybí název.',del:'Smazat plochu',delConfirm:'Opravdu smazat tuto vlastní plochu?',newStripDefault:'Nová plocha',shortPh:'Zkratka (např. VLAS)',descPh:'Poznámky k ploše (povrch, délka dráhy, kontakt, PPR…)',photoAdd:'+ Přidat fotku',aiTitle:'Dráhy a frekvence',runways:'Dráhy',freqs:'Frekvence',lit:'osvětlená',aiNote:'Jen pro informaci – zdroj OurAirports, může být neúplné nebo zastaralé. Vždy ověř v AIP / VFR příručce.',surf:{asp:'asfalt',con:'beton',grs:'tráva',grv:'štěrk',paved:'zpevněná'},mapOnly:'Jen mapa – schovat seznam',showList:'Zobrazit seznam',countries:'Země',ccTitle:'Zobrazené země',acctGuest:'Data máš jen v tomto zařízení. S účtem je uvidíš na všech zařízeních a můžeš hodnotit letiště.',syncNow:'Teď',menu:'Menu',closedNote:d=>'Zrušeno, už není ve zdroji'+(d?' (od '+d+')':''),closedTag:'zrušeno',closedHead:'Zrušená letiště',otherCountries:'Další země',searchMore:'Další výsledky – upřesněte hledání',searchOffline:'Bez připojení – hledám jen ve vybraných zemích',showAll:c=>'Zobrazit všechna letiště: '+c,credit:w=>'seznam letišť: VFR příručka ŘLP ČR (WEF '+w+') · údaje: OurAirports',photoPrev:'Předchozí',photoNext:'Další',ccGroup:'Seskupovat letiště',ccMany:'Mnoho letišť – mapa může být pomalejší',ccSearch:'Hledat zemi…',ccMine:'Moje a vybrané',ccNone:'Žádná země neodpovídá',ccClear:'Zrušit vše',ccDone:'Hotovo',ccClose:'Zavřít',ccNear:c=>`Sousedé (${c})`,ccRegionAll:'Vybrat vše',ccRegionNone:'Zrušit',ccBig:(n,mb)=>`Vybrané země mají ${n} letišť a stáhne se ${mb} MB dat. Pokračovat?`,ccNbOf:'Sousedé',ccAddAll:'Přidat vše',homeHint:'Vyberte svou domovskou zemi',photoHint:'Přibližte dvěma prsty, dvojité klepnutí vrátí',locate:'Moje poloha',goHome:'Zobrazit domovskou zemi',locWait:'Zjišťuji polohu…',locDenied:'Přístup k poloze je zakázán. Povolíte ho v nastavení prohlížeče.',locNone:'Polohu se nepodařilo zjistit.',locSlow:'Zjištění polohy trvá příliš dlouho.',homePick:'Vybrat',homeSet:'Nastavit jako domovskou zemi',homeIs:'Domovská země',homePanelHint:'Domovskou zemi nastavíte domečkem ⌂ u země.',ccRegions:{central:'Střední Evropa',west:'Západní Evropa',south:'Jižní Evropa',north:'Severní Evropa',east:'Balkán a východ'},ccHint:'Výchozí výběr je domovská země. Česká letiště jsou podle VFR příručky ŘLP ČR, ostatní z databáze OurAirports – u malých ploch můžou být neúplná.',loading:'Načítám letiště…',loadFail:'Zahraniční letiště se nepodařilo načíst',termsMenu:'Podmínky použití',termsShort:'Podmínky',aboutShort:'O aplikaci',aboutMenu:'O aplikaci',privacyShort:'Soukromí',privacyMenu:'Ochrana osobních údajů',feedback:'Napsat nám',admin:'Správa',fbHint:'Návrh, chyba nebo pochvala. Odpověď z aplikace nepřijde, pokud ji chcete, napište na support@mylandings.net.',fbSend:'Odeslat',fbClose:'Zavřít',fbThanks:'Díky, vzkaz je odeslaný.',fbLimit:'Dnes už bylo vzkazů dost, zkuste to zítra.',commReport:'Nahlásit',commReportSend:'Odeslat hlášení',commReportDetails:'Podrobnosti (nepovinné)',commReported:'Nahlášeno, děkujeme.',commAlready:'Už jste to nahlásili.',reason_spam:'Spam',reason_offensive:'Urážlivé',reason_illegal:'Nezákonné',reason_privacy:'Soukromí',reason_copyright:'Autorská práva',reason_other:'Jiné',community:'Od pilotů',commLoading:'Načítám…',commFail:'Nepodařilo se. Zkuste to znovu.',commLimit:'Limit je vyčerpaný, nebo chybí přezdívka.',commUnknown:'Pilot',commYou:'Ty',commHidden:'skryto správcem',commDelete:'Smazat',noRatings:'Zatím bez hodnocení',nRatings:n=>`${n} hodnocení`,starsOf:v=>`${v} z 5 hvězdiček`,rateBtn:'Ohodnotit',editBtn:'Upravit',rateLanded:d=>`Přistál jsi tu ${d}. Ohodnoť to pro ostatní.`,rateLandedNoDate:'Přistál jsi tu. Ohodnoť to pro ostatní.',yourRating:'Tvoje hodnocení',rateNeedLanding:'Hodnotit můžeš po zapsání přistání.',rateNeedAccount:'Hodnotit může přihlášený pilot se zapsaným přistáním.',factsHead:'Vybavení (posledních 24 měsíců)',photosHead:'Fotky pilotů',reviewsHead:'Hodnocení',landedOn:d=>`přistání ${d}`,moreReviews:n=>`Zobrazit dalších ${n}`,pilotsFoot:'Hodnotit může jen pilot, který tu má zapsané přistání. Názory pilotů, ne oficiální údaje, nepoužívat k plánování letu.',reviewDelConfirm:'Smazat hodnocení? Fotky zůstanou v deníku, sdílení se nezmění.',fact_rest:'Restaurace',fact_wc:'WC',fact_fuel:'Palivo',fact_bus:'MHD',fact_bike:'Půjčení kol',fact_stay:'Ubytování',fact_night:'Parkování přes noc',fact_fee:'Poplatek',factConfirmed:(f,n)=>`${f}, ${n===1?'potvrdil 1 pilot':n>=2&&n<=4?`potvrdili ${n} piloti`:`potvrdilo ${n} pilotů`}`,rvfNew:'Ohodnotit letiště',rvfEdit:'Upravit hodnocení',rvfHow:'Jak se ti tu líbilo? *',rvfWords:['Nedoporučuji','Slabé','Dá se','Dobré','Výborné, doporučuji'],rvfWhat:'Co tu je',rvfWhatHint:'Označ, co platilo při tvé návštěvě. Podrobnosti napiš do komentáře.',rvfWhatNote:'Restaurace do 15 min pěšky · MHD do 10 min pěšky · ubytování poblíž · poplatek za přistání · druh paliva do komentáře',rvfComment:'Komentář (nepovinný)',rvfCommentPh:'Povrch, provoz, tipy…',rvfPhotos:'Fotky',rvfShare:'sdílet',rvfUpload:'+ Nahrát novou',rvfWarn:'Uvidí to všichni, i nepřihlášení, spolu s tvou přezdívkou. Upravit nebo smazat můžeš kdykoli.',rvfPublish:'Zveřejnit hodnocení',rvfSave:'Uložit změny',rvfCancel:'Zrušit',rvfDelete:'Smazat hodnocení',rvfBusy:'Ukládám…',rvfNick:'Hodnotit můžeš s přezdívkou. Nastav si ji, vyplněné hodnocení zůstane.',rvfNickBtn:'Nastavit přezdívku',rvfOffline:'Nepodařilo se spojit se serverem (offline?). Hodnocení zůstává vyplněné, zkus to znovu.',rvfNoLanding:'Přistání se ještě nedostalo na server. Hodnocení zůstává vyplněné, zkus to za chvíli znovu.',rvfSharePartial:'Hodnocení je uložené, ale sdílení některých fotek se nepovedlo. Zkus to znovu.',rvfFail:'Hodnocení se nepodařilo uložit. Zůstává vyplněné, zkus to znovu.',photoLimit:'Dosažen limit fotek pro toto letiště',fav:'Oblíbené',want:'Chci navštívit',favOnly:'★ Oblíbené',wantOnly:'◎ Chci navštívit',removePhoto:'Odebrat fotku',diary:'Můj deník',shareOn:'Sdíleno',shareOff:'Jen já',shareDo:'Sdílet fotku s piloty',shareUndo:'Zrušit sdílení fotky',shareConfirm:'Fotku uvidí všichni, i nepřihlášení, s tvou přezdívkou.',shareNoLanding:'Sdílet můžeš po zapsání přistání.',shareNoAccount:'Sdílet můžeš s účtem a přezdívkou.',shareCustom:'Fotky vlastních ploch zůstávají soukromé.',photoDelConfirm:'Smazat fotku z deníku?',photoDelShared:'Smazat fotku? Zmizí z deníku i z Od pilotů.',picUploading:'nahrávám…',storageFull:'Úložiště je plné – zkus menší fotku nebo smaž starší záznamy',syncing:'Synchronizuji…',synced:'Synchronizováno',syncErr:'Sync selhal – zkus ⟳',enet:'Nelze se spojit se serverem (offline?)',ephoto:'Fotku se nepodařilo nahrát, zkusím to znovu',readOnly:'Uloženo jen v tomto zařízení',leaveUnsent:'Některé změny se ještě neodeslaly a odhlášením se z tohoto zařízení smažou. Přesto se odhlásit?',leavePhotos:'Některé fotky se ještě nenahrály a odhlášením se z tohoto zařízení smažou. Přesto se odhlásit?',syncTitle:'Synchronizovat teď',dateFmt:d=>{const[y,m,x]=d.split('-');return`${+x}. ${+m}. ${y}`},src:'Seznam českých letišť a ploch podle VFR příručky ŘLP ČR (stav k {date}). Souřadnice, dráhy, frekvence a zahraniční letiště: OurAirports. Pouze informativní údaje – nepoužívat k navigaci ani plánování letu. Vlastní plochy si přidáváš sám.'},
- en:{title:"Where I've landed",of:'of',onMap:'on the map',countTitle:(n,t)=>`${n} ${n===1?'landing':'landings'} of ${t} airfields on the map`,elsewhere:n=>`+${n} elsewhere`,elsewhereTitle:n=>`${n} ${n===1?'landing':'landings'} at airfields in countries not shown. Open the country picker.`,ccLandings:n=>n===1?'1 landing':`${n} landings`,all:'All',icaoOnly:'ICAO airports only',slzOnly:'Ultralight airstrips only',customOnly:'Custom airstrips only',doneOnly:'Landed',todoOnly:'Not yet',icao:'ICAO airport',slz:'Ultralight airstrip',custom:'Custom / private',landed:'Landed',export:'Back up to a file (export)',import:'Restore from a file (import)',search:'Search name or code (LKPR, Kunovice…)',here:'I landed here',note:'Note',saved:'Saved',imported:'Import done',importedAccount:a=>`Added: landings ${a.landings}, flags ${a.flags}, photos ${a.photos}, airstrips ${a.strips}`,bad:'Invalid file',addTitle:'Add a custom airstrip',addHint:'Tap the map to place the new airstrip, then fill it in.',addName:'Airstrip name:',addNoName:'Cancelled – no name given.',del:'Delete airstrip',delConfirm:'Delete this custom airstrip?',newStripDefault:'New airstrip',shortPh:'Short code (e.g. VLAS)',descPh:'Notes on the airstrip (surface, runway length, contact, PPR…)',photoAdd:'+ Add photo',aiTitle:'Runways & frequencies',runways:'Runways',freqs:'Frequencies',lit:'lighted',aiNote:'For information only – source OurAirports, may be incomplete or outdated. Always check the AIP / VFR manual.',surf:{asp:'asphalt',con:'concrete',grs:'grass',grv:'gravel',paved:'paved'},mapOnly:'Map only – hide the list',showList:'Show the list',countries:'Countries',ccTitle:'Countries',acctGuest:'Your data are on this device only. With an account you see them on all your devices and can rate airfields.',syncNow:'Now',menu:'Menu',closedNote:d=>'Closed, no longer in the source'+(d?' (since '+d+')':''),closedTag:'closed',closedHead:'Closed airfields',otherCountries:'Other countries',searchMore:'More results – refine your search',searchOffline:'Offline – searching only the selected countries',showAll:c=>'Show all airfields: '+c,credit:w=>'airfield list: ANS CR VFR Manual (WEF '+w+') · data: OurAirports',photoPrev:'Previous',photoNext:'Next',ccGroup:'Group airfields',ccMany:'Many airfields – the map may be slower',ccSearch:'Search country…',ccMine:'Mine and selected',ccNone:'No country matches',ccClear:'Clear all',ccDone:'Done',ccClose:'Close',ccNear:c=>`Neighbours (${c})`,ccRegionAll:'Select all',ccRegionNone:'Clear',ccBig:(n,mb)=>`The selected countries have ${n} airfields and ${mb} MB of data to download. Continue?`,ccNbOf:'Neighbours',ccAddAll:'Add all',homeHint:'Choose your home country',photoHint:'Zoom with two fingers, double tap to go back',locate:'My location',goHome:'Show home country',locWait:'Finding your location…',locDenied:'Location access is blocked. You can allow it in your browser settings.',locNone:'Could not find your location.',locSlow:'Finding your location took too long.',homePick:'Choose',homeSet:'Set as home country',homeIs:'Home country',homePanelHint:'Set your home country with the house ⌂ next to it.',ccRegions:{central:'Central Europe',west:'Western Europe',south:'Southern Europe',north:'Northern Europe',east:'Balkans and east'},ccHint:'Your home country is the default selection. Czech airfields follow the ANS CR VFR Manual, others come from the OurAirports database – small airfields may be incomplete.',loading:'Loading airfields…',loadFail:'Could not load foreign airfields',termsMenu:'Terms of use',termsShort:'Terms',aboutShort:'About',aboutMenu:'About MyLandings',privacyShort:'Privacy',privacyMenu:'Privacy',feedback:'Write to us',admin:'Admin',fbHint:'An idea, a bug or praise. The app cannot reply, write to support@mylandings.net if you want an answer.',fbSend:'Send',fbClose:'Close',fbThanks:'Thanks, the message is sent.',fbLimit:'Enough messages for today, please try tomorrow.',commReport:'Report',commReportSend:'Send report',commReportDetails:'Details (optional)',commReported:'Reported, thank you.',commAlready:'You already reported this.',reason_spam:'Spam',reason_offensive:'Offensive',reason_illegal:'Illegal',reason_privacy:'Privacy',reason_copyright:'Copyright',reason_other:'Other',community:'From pilots',commLoading:'Loading…',commFail:'That failed. Please try again.',commLimit:'Limit reached, or the nickname is missing.',commUnknown:'Pilot',commYou:'You',commHidden:'hidden by the admin',commDelete:'Delete',noRatings:'No ratings yet',nRatings:n=>n===1?'1 rating':`${n} ratings`,starsOf:v=>`${v} of 5 stars`,rateBtn:'Rate',editBtn:'Edit',rateLanded:d=>`You landed here on ${d}. Rate it for others.`,rateLandedNoDate:'You landed here. Rate it for others.',yourRating:'Your rating',rateNeedLanding:'You can rate after logging a landing.',rateNeedAccount:'Signed-in pilots with a logged landing can rate.',factsHead:'Facilities (last 24 months)',photosHead:"Pilots' photos",reviewsHead:'Reviews',landedOn:d=>`landed ${d}`,moreReviews:n=>`Show ${n} more`,pilotsFoot:"Only a pilot with a logged landing here can rate. Pilots' opinions, not official data, not for flight planning.",reviewDelConfirm:'Delete your rating? Your photos stay in your log, shared as they are.',fact_rest:'Restaurant',fact_wc:'Toilets',fact_fuel:'Fuel',fact_bus:'Public transport',fact_bike:'Bike rental',fact_stay:'Accommodation',fact_night:'Overnight parking',fact_fee:'Landing fee',factConfirmed:(f,n)=>`${f}, confirmed by ${n} ${n===1?'pilot':'pilots'}`,rvfNew:'Rate the airfield',rvfEdit:'Edit your rating',rvfHow:'How did you like it? *',rvfWords:['Not recommended','Poor','OK','Good','Excellent, recommended'],rvfWhat:"What's here",rvfWhatHint:'Mark what was true on your visit. Put details in the comment.',rvfWhatNote:'Restaurant within a 15 min walk · public transport within a 10 min walk · accommodation nearby · fee for landing · fuel type in the comment',rvfComment:'Comment (optional)',rvfCommentPh:'Surface, traffic, tips…',rvfPhotos:'Photos',rvfShare:'share',rvfUpload:'+ Upload new',rvfWarn:'Everyone will see it, guests included, with your nickname. You can edit or delete it any time.',rvfPublish:'Publish rating',rvfSave:'Save changes',rvfCancel:'Cancel',rvfDelete:'Delete rating',rvfBusy:'Saving…',rvfNick:'You need a nickname to rate. Set it, your rating stays filled in.',rvfNickBtn:'Set nickname',rvfOffline:'Could not reach the server (offline?). Your rating stays filled in, please try again.',rvfNoLanding:'Your landing has not reached the server yet. Your rating stays filled in, try again in a moment.',rvfSharePartial:'The rating is saved, but sharing some photos failed. Please try again.',rvfFail:'Could not save the rating. It stays filled in, please try again.',photoLimit:'Photo limit reached for this airfield',fav:'Favourite',want:'Want to visit',favOnly:'★ Favourites',wantOnly:'◎ Want to visit',removePhoto:'Remove photo',diary:'My log',shareOn:'Shared',shareOff:'Only me',shareDo:'Share photo with pilots',shareUndo:'Stop sharing photo',shareConfirm:'Everyone, guests included, will see the photo with your nickname.',shareNoLanding:'You can share after logging a landing.',shareNoAccount:'You can share with an account and a nickname.',shareCustom:'Photos of custom airstrips stay private.',photoDelConfirm:'Delete the photo from your log?',photoDelShared:'Delete the photo? It leaves your log and From pilots.',picUploading:'uploading…',storageFull:'Storage full – try a smaller photo or delete older entries',syncing:'Syncing…',synced:'Synced',syncErr:'Sync failed – tap ⟳',enet:'Cannot reach the server (offline?)',ephoto:'Could not upload a photo, will retry',readOnly:'Saved on this device only',leaveUnsent:'Some changes were not sent yet and signing out removes them from this device. Sign out anyway?',leavePhotos:'Some photos were not uploaded yet and signing out removes them from this device. Sign out anyway?',syncTitle:'Sync now',dateFmt:d=>{const[y,m,x]=d.split('-');return`${y}-${m}-${x}`},src:'List of Czech aerodromes and ultralight airstrips based on the ANS CR VFR Manual (as of {date}). Coordinates, runways, frequencies and foreign aerodromes: OurAirports. For information only – not for navigation or flight planning. Custom airstrips are added by you.'}
+ cs:{title:'Kde jsem přistál',of:'z',onMap:'na mapě',countTitle:(n,t)=>`${n} přistání z ${t} letišť na mapě`,elsewhere:n=>`+${n} jinde`,elsewhereTitle:n=>`${n} přistání u letišť, která teď nejsou na mapě. Otevřít výběr zemí.`,mineAlways:'Vždy zobrazit moje letiště',mineHead:'Moje letiště v dalších zemích',ccLandings:n=>`${n} přistání`,all:'Vše',icaoOnly:'Jen ICAO letiště',slzOnly:'Jen SLZ plochy',customOnly:'Jen vlastní plochy',doneOnly:'Přistál jsem',todoOnly:'Ještě ne',icao:'ICAO letiště',slz:'SLZ / UL plocha',custom:'Vlastní / neveřejná',landed:'Přistál jsem',export:'Záloha do souboru (export)',import:'Načíst zálohu ze souboru (import)',search:'Hledat název nebo kód (LKPR, Kunovice…)',here:'Přistál jsem tady',note:'Poznámka',saved:'Uloženo',imported:'Import hotov',importedAccount:a=>`Převedeno: přistání ${a.landings}, příznaky ${a.flags}, fotky ${a.photos}, plochy ${a.strips}`,bad:'Neplatný soubor',addTitle:'Přidat vlastní plochu',addHint:'Klepnutím na mapu umísti novou plochu, pak ji doplň.',addName:'Název plochy:',addNoName:'Přidání zrušeno – chybí název.',del:'Smazat plochu',delConfirm:'Opravdu smazat tuto vlastní plochu?',newStripDefault:'Nová plocha',shortPh:'Zkratka (např. VLAS)',descPh:'Poznámky k ploše (povrch, délka dráhy, kontakt, PPR…)',photoAdd:'+ Přidat fotku',aiTitle:'Dráhy a frekvence',runways:'Dráhy',freqs:'Frekvence',lit:'osvětlená',aiNote:'Jen pro informaci – zdroj OurAirports, může být neúplné nebo zastaralé. Vždy ověř v AIP / VFR příručce.',surf:{asp:'asfalt',con:'beton',grs:'tráva',grv:'štěrk',paved:'zpevněná'},mapOnly:'Jen mapa – schovat seznam',showList:'Zobrazit seznam',countries:'Země',ccTitle:'Zobrazené země',acctGuest:'Data máš jen v tomto zařízení. S účtem je uvidíš na všech zařízeních a můžeš hodnotit letiště.',syncNow:'Teď',menu:'Menu',closedNote:d=>'Zrušeno, už není ve zdroji'+(d?' (od '+d+')':''),closedTag:'zrušeno',closedHead:'Zrušená letiště',otherCountries:'Další země',searchMore:'Další výsledky – upřesněte hledání',searchOffline:'Bez připojení – hledám jen ve vybraných zemích',showAll:c=>'Zobrazit všechna letiště: '+c,credit:w=>'seznam letišť: VFR příručka ŘLP ČR (WEF '+w+') · údaje: OurAirports',photoPrev:'Předchozí',photoNext:'Další',ccGroup:'Seskupovat letiště',ccMany:'Mnoho letišť – mapa může být pomalejší',ccSearch:'Hledat zemi…',ccMine:'Moje a vybrané',ccNone:'Žádná země neodpovídá',ccClear:'Zrušit vše',ccDone:'Hotovo',ccClose:'Zavřít',ccNear:c=>`Sousedé (${c})`,ccRegionAll:'Vybrat vše',ccRegionNone:'Zrušit',ccBig:(n,mb)=>`Vybrané země mají ${n} letišť a stáhne se ${mb} MB dat. Pokračovat?`,ccNbOf:'Sousedé',ccAddAll:'Přidat vše',homeHint:'Vyberte svou domovskou zemi',photoHint:'Přibližte dvěma prsty, dvojité klepnutí vrátí',locate:'Moje poloha',goHome:'Zobrazit domovskou zemi',locWait:'Zjišťuji polohu…',locDenied:'Přístup k poloze je zakázán. Povolíte ho v nastavení prohlížeče.',locNone:'Polohu se nepodařilo zjistit.',locSlow:'Zjištění polohy trvá příliš dlouho.',homePick:'Vybrat',homeSet:'Nastavit jako domovskou zemi',homeIs:'Domovská země',homePanelHint:'Domovskou zemi nastavíte domečkem ⌂ u země.',ccRegions:{central:'Střední Evropa',west:'Západní Evropa',south:'Jižní Evropa',north:'Severní Evropa',east:'Balkán a východ'},ccHint:'Výchozí výběr je domovská země. Česká letiště jsou podle VFR příručky ŘLP ČR, ostatní z databáze OurAirports – u malých ploch můžou být neúplná.',loading:'Načítám letiště…',loadFail:'Zahraniční letiště se nepodařilo načíst',termsMenu:'Podmínky použití',termsShort:'Podmínky',aboutShort:'O aplikaci',aboutMenu:'O aplikaci',privacyShort:'Soukromí',privacyMenu:'Ochrana osobních údajů',feedback:'Napsat nám',admin:'Správa',fbHint:'Návrh, chyba nebo pochvala. Odpověď z aplikace nepřijde, pokud ji chcete, napište na support@mylandings.net.',fbSend:'Odeslat',fbClose:'Zavřít',fbThanks:'Díky, vzkaz je odeslaný.',fbLimit:'Dnes už bylo vzkazů dost, zkuste to zítra.',commReport:'Nahlásit',commReportSend:'Odeslat hlášení',commReportDetails:'Podrobnosti (nepovinné)',commReported:'Nahlášeno, děkujeme.',commAlready:'Už jste to nahlásili.',reason_spam:'Spam',reason_offensive:'Urážlivé',reason_illegal:'Nezákonné',reason_privacy:'Soukromí',reason_copyright:'Autorská práva',reason_other:'Jiné',community:'Od pilotů',commLoading:'Načítám…',commFail:'Nepodařilo se. Zkuste to znovu.',commLimit:'Limit je vyčerpaný, nebo chybí přezdívka.',commUnknown:'Pilot',commYou:'Ty',commHidden:'skryto správcem',commDelete:'Smazat',noRatings:'Zatím bez hodnocení',nRatings:n=>`${n} hodnocení`,starsOf:v=>`${v} z 5 hvězdiček`,rateBtn:'Ohodnotit',editBtn:'Upravit',rateLanded:d=>`Přistál jsi tu ${d}. Ohodnoť to pro ostatní.`,rateLandedNoDate:'Přistál jsi tu. Ohodnoť to pro ostatní.',yourRating:'Tvoje hodnocení',rateNeedLanding:'Hodnotit můžeš po zapsání přistání.',rateNeedAccount:'Hodnotit může přihlášený pilot se zapsaným přistáním.',factsHead:'Vybavení (posledních 24 měsíců)',photosHead:'Fotky pilotů',reviewsHead:'Hodnocení',landedOn:d=>`přistání ${d}`,moreReviews:n=>`Zobrazit dalších ${n}`,pilotsFoot:'Hodnotit může jen pilot, který tu má zapsané přistání. Názory pilotů, ne oficiální údaje, nepoužívat k plánování letu.',reviewDelConfirm:'Smazat hodnocení? Fotky zůstanou v deníku, sdílení se nezmění.',fact_rest:'Restaurace',fact_wc:'WC',fact_fuel:'Palivo',fact_bus:'MHD',fact_bike:'Půjčení kol',fact_stay:'Ubytování',fact_night:'Parkování přes noc',fact_fee:'Poplatek',factConfirmed:(f,n)=>`${f}, ${n===1?'potvrdil 1 pilot':n>=2&&n<=4?`potvrdili ${n} piloti`:`potvrdilo ${n} pilotů`}`,rvfNew:'Ohodnotit letiště',rvfEdit:'Upravit hodnocení',rvfHow:'Jak se ti tu líbilo? *',rvfWords:['Nedoporučuji','Slabé','Dá se','Dobré','Výborné, doporučuji'],rvfWhat:'Co tu je',rvfWhatHint:'Označ, co platilo při tvé návštěvě. Podrobnosti napiš do komentáře.',rvfWhatNote:'Restaurace do 15 min pěšky · MHD do 10 min pěšky · ubytování poblíž · poplatek za přistání · druh paliva do komentáře',rvfComment:'Komentář (nepovinný)',rvfCommentPh:'Povrch, provoz, tipy…',rvfPhotos:'Fotky',rvfShare:'sdílet',rvfUpload:'+ Nahrát novou',rvfWarn:'Uvidí to všichni, i nepřihlášení, spolu s tvou přezdívkou. Upravit nebo smazat můžeš kdykoli.',rvfPublish:'Zveřejnit hodnocení',rvfSave:'Uložit změny',rvfCancel:'Zrušit',rvfDelete:'Smazat hodnocení',rvfBusy:'Ukládám…',rvfNick:'Hodnotit můžeš s přezdívkou. Nastav si ji, vyplněné hodnocení zůstane.',rvfNickBtn:'Nastavit přezdívku',rvfOffline:'Nepodařilo se spojit se serverem (offline?). Hodnocení zůstává vyplněné, zkus to znovu.',rvfNoLanding:'Přistání se ještě nedostalo na server. Hodnocení zůstává vyplněné, zkus to za chvíli znovu.',rvfSharePartial:'Hodnocení je uložené, ale sdílení některých fotek se nepovedlo. Zkus to znovu.',rvfFail:'Hodnocení se nepodařilo uložit. Zůstává vyplněné, zkus to znovu.',photoLimit:'Dosažen limit fotek pro toto letiště',fav:'Oblíbené',want:'Chci navštívit',favOnly:'★ Oblíbené',wantOnly:'◎ Chci navštívit',removePhoto:'Odebrat fotku',diary:'Můj deník',shareOn:'Sdíleno',shareOff:'Jen já',shareDo:'Sdílet fotku s piloty',shareUndo:'Zrušit sdílení fotky',shareConfirm:'Fotku uvidí všichni, i nepřihlášení, s tvou přezdívkou.',shareNoLanding:'Sdílet můžeš po zapsání přistání.',shareNoAccount:'Sdílet můžeš s účtem a přezdívkou.',shareCustom:'Fotky vlastních ploch zůstávají soukromé.',photoDelConfirm:'Smazat fotku z deníku?',photoDelShared:'Smazat fotku? Zmizí z deníku i z Od pilotů.',picUploading:'nahrávám…',storageFull:'Úložiště je plné – zkus menší fotku nebo smaž starší záznamy',syncing:'Synchronizuji…',synced:'Synchronizováno',syncErr:'Sync selhal – zkus ⟳',enet:'Nelze se spojit se serverem (offline?)',ephoto:'Fotku se nepodařilo nahrát, zkusím to znovu',readOnly:'Uloženo jen v tomto zařízení',leaveUnsent:'Některé změny se ještě neodeslaly a odhlášením se z tohoto zařízení smažou. Přesto se odhlásit?',leavePhotos:'Některé fotky se ještě nenahrály a odhlášením se z tohoto zařízení smažou. Přesto se odhlásit?',syncTitle:'Synchronizovat teď',dateFmt:d=>{const[y,m,x]=d.split('-');return`${+x}. ${+m}. ${y}`},src:'Seznam českých letišť a ploch podle VFR příručky ŘLP ČR (stav k {date}). Souřadnice, dráhy, frekvence a zahraniční letiště: OurAirports. Pouze informativní údaje – nepoužívat k navigaci ani plánování letu. Vlastní plochy si přidáváš sám.'},
+ en:{title:"Where I've landed",of:'of',onMap:'on the map',countTitle:(n,t)=>`${n} ${n===1?'landing':'landings'} of ${t} airfields on the map`,elsewhere:n=>`+${n} elsewhere`,elsewhereTitle:n=>`${n} ${n===1?'landing':'landings'} at airfields that are not on the map now. Open the country picker.`,mineAlways:'Always show my airfields',mineHead:'My airfields in other countries',ccLandings:n=>n===1?'1 landing':`${n} landings`,all:'All',icaoOnly:'ICAO airports only',slzOnly:'Ultralight airstrips only',customOnly:'Custom airstrips only',doneOnly:'Landed',todoOnly:'Not yet',icao:'ICAO airport',slz:'Ultralight airstrip',custom:'Custom / private',landed:'Landed',export:'Back up to a file (export)',import:'Restore from a file (import)',search:'Search name or code (LKPR, Kunovice…)',here:'I landed here',note:'Note',saved:'Saved',imported:'Import done',importedAccount:a=>`Added: landings ${a.landings}, flags ${a.flags}, photos ${a.photos}, airstrips ${a.strips}`,bad:'Invalid file',addTitle:'Add a custom airstrip',addHint:'Tap the map to place the new airstrip, then fill it in.',addName:'Airstrip name:',addNoName:'Cancelled – no name given.',del:'Delete airstrip',delConfirm:'Delete this custom airstrip?',newStripDefault:'New airstrip',shortPh:'Short code (e.g. VLAS)',descPh:'Notes on the airstrip (surface, runway length, contact, PPR…)',photoAdd:'+ Add photo',aiTitle:'Runways & frequencies',runways:'Runways',freqs:'Frequencies',lit:'lighted',aiNote:'For information only – source OurAirports, may be incomplete or outdated. Always check the AIP / VFR manual.',surf:{asp:'asphalt',con:'concrete',grs:'grass',grv:'gravel',paved:'paved'},mapOnly:'Map only – hide the list',showList:'Show the list',countries:'Countries',ccTitle:'Countries',acctGuest:'Your data are on this device only. With an account you see them on all your devices and can rate airfields.',syncNow:'Now',menu:'Menu',closedNote:d=>'Closed, no longer in the source'+(d?' (since '+d+')':''),closedTag:'closed',closedHead:'Closed airfields',otherCountries:'Other countries',searchMore:'More results – refine your search',searchOffline:'Offline – searching only the selected countries',showAll:c=>'Show all airfields: '+c,credit:w=>'airfield list: ANS CR VFR Manual (WEF '+w+') · data: OurAirports',photoPrev:'Previous',photoNext:'Next',ccGroup:'Group airfields',ccMany:'Many airfields – the map may be slower',ccSearch:'Search country…',ccMine:'Mine and selected',ccNone:'No country matches',ccClear:'Clear all',ccDone:'Done',ccClose:'Close',ccNear:c=>`Neighbours (${c})`,ccRegionAll:'Select all',ccRegionNone:'Clear',ccBig:(n,mb)=>`The selected countries have ${n} airfields and ${mb} MB of data to download. Continue?`,ccNbOf:'Neighbours',ccAddAll:'Add all',homeHint:'Choose your home country',photoHint:'Zoom with two fingers, double tap to go back',locate:'My location',goHome:'Show home country',locWait:'Finding your location…',locDenied:'Location access is blocked. You can allow it in your browser settings.',locNone:'Could not find your location.',locSlow:'Finding your location took too long.',homePick:'Choose',homeSet:'Set as home country',homeIs:'Home country',homePanelHint:'Set your home country with the house ⌂ next to it.',ccRegions:{central:'Central Europe',west:'Western Europe',south:'Southern Europe',north:'Northern Europe',east:'Balkans and east'},ccHint:'Your home country is the default selection. Czech airfields follow the ANS CR VFR Manual, others come from the OurAirports database – small airfields may be incomplete.',loading:'Loading airfields…',loadFail:'Could not load foreign airfields',termsMenu:'Terms of use',termsShort:'Terms',aboutShort:'About',aboutMenu:'About MyLandings',privacyShort:'Privacy',privacyMenu:'Privacy',feedback:'Write to us',admin:'Admin',fbHint:'An idea, a bug or praise. The app cannot reply, write to support@mylandings.net if you want an answer.',fbSend:'Send',fbClose:'Close',fbThanks:'Thanks, the message is sent.',fbLimit:'Enough messages for today, please try tomorrow.',commReport:'Report',commReportSend:'Send report',commReportDetails:'Details (optional)',commReported:'Reported, thank you.',commAlready:'You already reported this.',reason_spam:'Spam',reason_offensive:'Offensive',reason_illegal:'Illegal',reason_privacy:'Privacy',reason_copyright:'Copyright',reason_other:'Other',community:'From pilots',commLoading:'Loading…',commFail:'That failed. Please try again.',commLimit:'Limit reached, or the nickname is missing.',commUnknown:'Pilot',commYou:'You',commHidden:'hidden by the admin',commDelete:'Delete',noRatings:'No ratings yet',nRatings:n=>n===1?'1 rating':`${n} ratings`,starsOf:v=>`${v} of 5 stars`,rateBtn:'Rate',editBtn:'Edit',rateLanded:d=>`You landed here on ${d}. Rate it for others.`,rateLandedNoDate:'You landed here. Rate it for others.',yourRating:'Your rating',rateNeedLanding:'You can rate after logging a landing.',rateNeedAccount:'Signed-in pilots with a logged landing can rate.',factsHead:'Facilities (last 24 months)',photosHead:"Pilots' photos",reviewsHead:'Reviews',landedOn:d=>`landed ${d}`,moreReviews:n=>`Show ${n} more`,pilotsFoot:"Only a pilot with a logged landing here can rate. Pilots' opinions, not official data, not for flight planning.",reviewDelConfirm:'Delete your rating? Your photos stay in your log, shared as they are.',fact_rest:'Restaurant',fact_wc:'Toilets',fact_fuel:'Fuel',fact_bus:'Public transport',fact_bike:'Bike rental',fact_stay:'Accommodation',fact_night:'Overnight parking',fact_fee:'Landing fee',factConfirmed:(f,n)=>`${f}, confirmed by ${n} ${n===1?'pilot':'pilots'}`,rvfNew:'Rate the airfield',rvfEdit:'Edit your rating',rvfHow:'How did you like it? *',rvfWords:['Not recommended','Poor','OK','Good','Excellent, recommended'],rvfWhat:"What's here",rvfWhatHint:'Mark what was true on your visit. Put details in the comment.',rvfWhatNote:'Restaurant within a 15 min walk · public transport within a 10 min walk · accommodation nearby · fee for landing · fuel type in the comment',rvfComment:'Comment (optional)',rvfCommentPh:'Surface, traffic, tips…',rvfPhotos:'Photos',rvfShare:'share',rvfUpload:'+ Upload new',rvfWarn:'Everyone will see it, guests included, with your nickname. You can edit or delete it any time.',rvfPublish:'Publish rating',rvfSave:'Save changes',rvfCancel:'Cancel',rvfDelete:'Delete rating',rvfBusy:'Saving…',rvfNick:'You need a nickname to rate. Set it, your rating stays filled in.',rvfNickBtn:'Set nickname',rvfOffline:'Could not reach the server (offline?). Your rating stays filled in, please try again.',rvfNoLanding:'Your landing has not reached the server yet. Your rating stays filled in, try again in a moment.',rvfSharePartial:'The rating is saved, but sharing some photos failed. Please try again.',rvfFail:'Could not save the rating. It stays filled in, please try again.',photoLimit:'Photo limit reached for this airfield',fav:'Favourite',want:'Want to visit',favOnly:'★ Favourites',wantOnly:'◎ Want to visit',removePhoto:'Remove photo',diary:'My log',shareOn:'Shared',shareOff:'Only me',shareDo:'Share photo with pilots',shareUndo:'Stop sharing photo',shareConfirm:'Everyone, guests included, will see the photo with your nickname.',shareNoLanding:'You can share after logging a landing.',shareNoAccount:'You can share with an account and a nickname.',shareCustom:'Photos of custom airstrips stay private.',photoDelConfirm:'Delete the photo from your log?',photoDelShared:'Delete the photo? It leaves your log and From pilots.',picUploading:'uploading…',storageFull:'Storage full – try a smaller photo or delete older entries',syncing:'Syncing…',synced:'Synced',syncErr:'Sync failed – tap ⟳',enet:'Cannot reach the server (offline?)',ephoto:'Could not upload a photo, will retry',readOnly:'Saved on this device only',leaveUnsent:'Some changes were not sent yet and signing out removes them from this device. Sign out anyway?',leavePhotos:'Some photos were not uploaded yet and signing out removes them from this device. Sign out anyway?',syncTitle:'Sync now',dateFmt:d=>{const[y,m,x]=d.split('-');return`${y}-${m}-${x}`},src:'List of Czech aerodromes and ultralight airstrips based on the ANS CR VFR Manual (as of {date}). Coordinates, runways, frequencies and foreign aerodromes: OurAirports. For information only – not for navigation or flight planning. Custom airstrips are added by you.'}
 };
 let lang=localStorage.getItem('lang')||(navigator.language.startsWith('cs')?'cs':'en');
 // effective date of the VFR manual the Czech list follows; shown in the menu and the map credit
@@ -72,10 +72,18 @@ const ccData={}, ccLoading={};
 function hasOwnData(a){ return !!(visited[a.code]||flags[a.code]||photos[a.code]||myReviews[a.code]); }
 // the account's own reviews by airfield code (one each), for the card strip and closed airfields; a guest has none
 let myReviews={};
+// Own airfields (a landing, a favourite or "want to visit") are always on the map, also from countries that are not
+// selected: only these airfields of such a country, the selection does not change. The switch is in the country
+// panel; only "off" is stored, for this device.
+const MYKEY='my-always';
+let alwaysMine=true; try{ alwaysMine=localStorage.getItem(MYKEY)!=='0'; }catch(e){}
+function isMine(a){ const fl=flags[a.code]; return !!(visited[a.code]||(fl&&(fl.fav||fl.want))); }
+function shownMine(){ return alwaysMine?Object.keys(ccData).filter(c=>!selCC.includes(c)).sort().flatMap(c=>ccData[c]).filter(isMine):[]; }
 function shownForeign(){ return selCC.filter(c=>ccData[c]).flatMap(c=>ccData[c]).filter(a=>!a.closed||hasOwnData(a)); }
 // "closed, gone from the source since 3/2027"; a strip closed by hand in CZ.json may carry no date
 function closedNote(a){ const m=typeof a.closed==='string'&&/^(\d{4})-(\d{2})/.exec(a.closed); return t('closedNote')(m?Number(m[2])+'/'+m[1]:''); }
-function allData(){ return shownForeign().concat(Object.values(custom)); }
+// own airfields from other countries come last: they are a group of their own in the list
+function allData(){ return shownForeign().concat(Object.values(custom),shownMine()); }
 function refreshTotal(){ document.getElementById('tot').textContent=allData().length; }
 refreshTotal();
 function saveTomb(){ localStorage.setItem(TKEY,JSON.stringify(tomb)); }
@@ -451,6 +459,7 @@ try{
   for(const id of ['ccbar','homehint']){ const e=document.getElementById(id); L.DomEvent.disableClickPropagation(e); L.DomEvent.disableScrollPropagation(e); }
   map.on('popupopen',()=>map.getContainer().classList.add('popopen'));
   map.on('popupclose',()=>map.getContainer().classList.remove('popopen'));
+  map.on('popupclose',()=>scheduleMine()); // an airfield kept only for its open card may go now
   // fit again once the card has its final size (photos, buttons)
   map.on('popupopen',e=>setTimeout(()=>fitPopup(e.popup),80));
 }catch(e){ document.getElementById('map').innerHTML='<p style="padding:16px;color:#5B657A">Mapu se nepodařilo načíst / Map failed to load.</p>'; }
@@ -578,12 +587,13 @@ function clustered(a){ return !!a.cc; }
 function addMarker(a,batch){
   const m=newMarker(a);
   if(clustered(a)){ if(batch) batch.push(m); else ccLayer().addLayer(m); } else m.addTo(map);
+  m._mine=!!a.cc&&!selCC.includes(a.cc);
   markers[a.code]=m; style(a);
 }
 function swapMarker(a){
   const old=markers[a.code]; if(!old) return;
   const wasOpen=!!(old.isPopupOpen&&old.isPopupOpen()), hidden=old._hidden;
-  const m=newMarker(a); m._hidden=hidden; markers[a.code]=m;
+  const m=newMarker(a); m._hidden=hidden; m._mine=old._mine; markers[a.code]=m;
   // the temporary marker stays a single marker on the map, its card stays open
   if(peek&&peek.m===old){ peek.m=m; peek.swap=true; if(old._map) map.removeLayer(old); peek.swap=false; watchPeek(m); m.addTo(map); }
   else if(clustered(a)){ const c=ccLayer(); if(c.hasLayer(old)) c.removeLayer(old); if(!hidden) c.addLayer(m); }
@@ -592,7 +602,8 @@ function swapMarker(a){
 }
 // --- an airfield of a country that is not shown, found by the search: one temporary marker with its card ---
 // The selection of countries does not change and no other airfield of that country appears. The marker goes when
-// its card closes, with the next search, when another card opens or when the country is added.
+// its card closes, with the next search, when another card opens or when the country is added. If it became an own
+// airfield meanwhile, its permanent marker takes over at that moment, so the open card is never interrupted.
 function watchPeek(m){ m.on('popupclose',()=>{ if(peek&&peek.m===m&&!peek.swap) clearPeek(); }); }
 function clearPeek(){
   if(!peek) return;
@@ -600,19 +611,22 @@ function clearPeek(){
   if(cardSheet.isOpen()&&sheetA&&sheetA.code===p.a.code) cardSheet.close();
   if(markers[p.a.code]===p.m) delete markers[p.a.code];
   if(p.m._map) map.removeLayer(p.m);
-  // its country is shown (added meanwhile, or a closed airfield that just got own data): the real marker takes over
-  if(map&&selCC.includes(p.a.cc)&&(!p.a.closed||hasOwnData(p.a))&&!markers[p.a.code]) addMarker(p.a);
+  // shown on its own now (its country was added, or it just became an own airfield): the real marker takes over
+  if(map&&wantMarker(p.a)&&!markers[p.a.code]){ addMarker(p.a); applyMapFilter([p.a],f.value); }
 }
-// the shown airfield with this code, or the temporary one
-function findShown(code){ return allData().find(x=>x.code===code)||(peek&&peek.a.code===code?peek.a:null); }
+// the shown airfield with this code, the temporary one, or one kept only until its card closes
+function findShown(code){
+  return allData().find(x=>x.code===code)||(peek&&peek.a.code===code?peek.a:null)
+    ||(markers[code]&&markers[code]._mine?Object.values(ccData).flat().find(x=>x.code===code):null)||null;
+}
 async function openElsewhere(cc,code){
   if(!map||!CCS.includes(cc)) return;
   try{ await loadCountry(cc); }catch(e){ status(t('loadFail')); return; }
   const a=(ccData[cc]||[]).find(x=>x.code===code); if(!a) return;
   // a shown airfield opens as usual; a closed one without own data has no marker, it gets the temporary one
-  if(selCC.includes(cc)&&markers[a.code]){ showOnMap(a); return; }
+  if(markers[a.code]&&!(peek&&peek.a.code===a.code)){ showOnMap(a); return; }
   clearPeek();
-  if(markers[a.code]) return; // never a second marker for one code
+  if(markers[a.code]){ showOnMap(a); return; } // never a second marker for one code
   const m=newMarker(a); markers[a.code]=m; peek={a,m,swap:false}; watchPeek(m); m.addTo(map); style(a);
   map.setView([a.lat,a.lon],12,{animate:false});
   openCard(a,document.activeElement);
@@ -641,7 +655,7 @@ const sheet=document.getElementById('cardsheet'), sheetBody=sheet.querySelector(
 let sheetA=null;
 const cardSheet=Sheets.make(sheet,{bodyClass:'cardopen',
   focusBack:()=>map?map.getContainer():null,
-  onHidden:()=>{ if(!cardSheet.isOpen()){ sheetBody.textContent=''; sheetA=null; reviewFormFor=null; clearPeek(); } },
+  onHidden:()=>{ if(!cardSheet.isOpen()){ sheetBody.textContent=''; sheetA=null; reviewFormFor=null; clearPeek(); scheduleMine(); } },
   onSettle:st=>{ if(st==='half'&&sheetA) setTimeout(()=>panAboveSheet(sheetA),230); }});
 function useSheet(){ return sheetMQ.matches; }
 function isCardOpen(a){ if(cardSheet.isOpen()&&sheetA&&sheetA.code===a.code) return true; const m=markers[a.code]; return !!(m&&m.isPopupOpen&&m.isPopupOpen()); }
@@ -692,22 +706,85 @@ function dropMarker(code){
 }
 // after the home country changes, markers move between the map and the clusters
 function dropCountryMarkers(){ for(const c of Object.keys(ccData)) ccData[c].forEach(a=>dropMarker(a.code)); }
+// A marker belongs on the map: its country is selected (a closed airfield only for whoever has own data on it, like
+// in the list), or it is an own airfield of another country.
+function wantMarker(a){ return selCC.includes(a.cc)?(!a.closed||hasOwnData(a)):alwaysMine&&isMine(a); }
+// Returns true when a marker was added or removed.
 function syncForeignMarkers(){
-  if(!map) return;
-  const add=[];
+  if(!map) return false;
+  const add=[]; let changed=false;
   for(const c of Object.keys(ccData)){
     const sel=selCC.includes(c);
     ccData[c].forEach(a=>{
       // the temporary marker belongs to no country: it leaves with its card, and clearPeek puts the real one if due
       if(peek&&peek.a.code===a.code) return;
-      // a closed airfield only for whoever has own data on it, like in the list
-      const want=sel&&(!a.closed||hasOwnData(a)), has=!!markers[a.code];
-      if(want&&!has) addMarker(a,add);
-      if(!want&&has) dropMarker(a.code);
+      const want=wantMarker(a), m=markers[a.code];
+      if(want&&!m){ addMarker(a,add); changed=true; }
+      else if(want) m._mine=!sel;
+      // an own airfield that lost its last mark (or the switch went off) stays until its card closes
+      else if(m&&!(m._mine&&!sel&&isCardOpen(a))){ dropMarker(a.code); changed=true; }
     });
   }
   if(add.length) addAll(ccLayer(),add);
   renderGroupNote();
+  return changed;
+}
+// --- own airfields from countries that are not selected ---
+// Every render() schedules a check, so any change counts: a mark, a sync, an import, another account, the switch.
+// The delay matters: when the last mark goes, the marker changes and the desktop card closes for a moment and opens
+// again (swapMarker). The check runs after that and sees the card open.
+let mineTimer=0, mineRetry=0, mineBusy=false, mineAgain=false, applying=0;
+const mineFailed=new Set(); // countries that failed to load ('index' = the list of exceptions)
+function scheduleMine(){ clearTimeout(mineTimer); mineTimer=setTimeout(syncMine,50); }
+function syncMine(){
+  if(applying) return; // the selected countries come first, their render() schedules this again
+  placeMine();
+  loadMine();
+}
+function placeMine(){ if(syncForeignMarkers()){ applyMapFilter(allData(),f.value); refreshClusters(); } }
+// own codes that no loaded country file has
+function missingMine(){
+  const own=new Set(Object.keys(visited).concat(Object.keys(flags)).filter(code=>!custom[code]&&isMine({code})));
+  if(own.size) for(const c of Object.keys(ccData)) for(const a of ccData[c]) own.delete(a.code);
+  return [...own];
+}
+// Downloads only the countries with own airfields. The country comes from the code; a few codes are exceptions and
+// need index.json first (CZ-0052 lies in Slovakia). Whoever has airfields only in the selected countries downloads
+// nothing. Failed files wait for a retry, so typing in the search offline does not ask for them again and again.
+async function loadMine(){
+  if(!alwaysMine) return;
+  if(mineBusy){ mineAgain=true; return; }
+  const missing=missingMine(); if(!missing.length) return;
+  mineBusy=true;
+  let tried=false, loaded=false;
+  try{
+    if(!ccIndex&&!mineFailed.has('index')){ tried=true; try{ await loadCCIndex(); }catch(e){ mineFailed.add('index'); } }
+    if(ccIndex){
+      const need=[...new Set(missing.map(code=>countryOfCode(code,ccIndex.exceptions)))].filter(c=>CCS.includes(c)&&!selCC.includes(c)&&!ccData[c]&&!mineFailed.has(c));
+      if(need.length){
+        tried=true;
+        (await Promise.allSettled(need.map(loadCountry))).forEach((r,i)=>{ if(r.status==='rejected') mineFailed.add(need[i]); else loaded=true; });
+      }
+    }
+  }finally{ mineBusy=false; }
+  if(mineFailed.size){ clearTimeout(mineRetry); mineRetry=setTimeout(()=>{ if(navigator.onLine!==false) retryMine(); },30000); }
+  // the marks may have changed during the download (another account): everything is taken from the current ones
+  if(loaded){ if(!applying) placeMine(); render(); } else if(tried) countLabels(allData());
+  if(mineAgain){ mineAgain=false; scheduleMine(); }
+}
+function retryMine(){ if(!mineFailed.size) return; mineFailed.clear(); scheduleMine(); }
+// still on its way to the map, so the header does not count it as missing yet
+function minePending(code){
+  if(!alwaysMine) return false;
+  if(!ccIndex) return !mineFailed.has('index');
+  const c=countryOfCode(code,ccIndex.exceptions);
+  return CCS.includes(c)&&!selCC.includes(c)&&!ccData[c]&&!mineFailed.has(c);
+}
+function setAlwaysMine(on){
+  if(on===alwaysMine) return;
+  alwaysMine=on; mineFailed.clear();
+  try{ if(on) localStorage.removeItem(MYKEY); else localStorage.setItem(MYKEY,'0'); }catch(e){}
+  placeMine(); render();
 }
 // one file per country: its airfields and their runways and frequencies
 function loadCountry(c){
@@ -730,7 +807,9 @@ async function applyCountries(){
   const need=selCC.filter(c=>!ccData[c]);
   if(need.length){
     status(t('loading'));
+    applying++;
     const res=await Promise.allSettled(need.map(loadCountry));
+    applying--;
     status(res.some(r=>r.status==='rejected')?t('loadFail'):'');
   }
   syncForeignMarkers(); allData().forEach(style); refreshClusters(); refreshTotal(); render(); renderCC(); renderHomeHint();
@@ -880,6 +959,8 @@ ccBtn.onclick=openCC; ccChips.onclick=openCC;
 document.getElementById('cntelse').onclick=()=>openCC();
 const ccGroupCb=ccSheet.querySelector('.ccgroupcb');
 ccGroupCb.checked=grouping; ccGroupCb.onchange=()=>setGrouping(ccGroupCb.checked);
+const ccMyCb=ccSheet.querySelector('.ccmycb');
+ccMyCb.checked=alwaysMine; ccMyCb.onchange=()=>setAlwaysMine(ccMyCb.checked);
 ccQ.oninput=renderCCList;
 // typing a country: the sheet takes the full height, so the keyboard cannot hide the list
 ccQ.addEventListener('focus',()=>ccPanel.expand());
@@ -1159,7 +1240,9 @@ f.onchange=()=>{
   render();
   // zoom the map to what the filter shows
   if(!map||f.value==='all') return;
-  const pts=allData().filter(a=>matchesFilter(a,f.value)).map(a=>[a.lat,a.lon]);
+  // own airfields of other countries count only for the personal filters: one in Norway must not zoom "ICAO only" out
+  const personal=['done','fav','want'].includes(f.value);
+  const pts=allData().filter(a=>matchesFilter(a,f.value)&&(personal||!a.cc||selCC.includes(a.cc))).map(a=>[a.lat,a.lon]);
   if(pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:10});
 };
 function matchesFilter(a,mode){
@@ -1173,7 +1256,7 @@ function applyMapFilter(data,mode){
   if(!map) return;
   const addC=[], remC=[];
   data.forEach(a=>{
-    const m=markers[a.code]; if(!m) return;
+    const m=markers[a.code]; if(!m||(peek&&peek.m===m)) return; // the temporary marker is in no layer, it stays with its card
     const show=matchesFilter(a,mode); if(m._hidden===!show) return;
     m._hidden=!show;
     if(clustered(a)){ (show?addC:remC).push(m); }
@@ -1185,7 +1268,7 @@ function applyMapFilter(data,mode){
 // The list draws in chunks: thousands of rows at once (Germany, France and Britain together are over 3000)
 // make every change slow on a phone. More rows come as the list scrolls; search, filter and count use all data.
 const LIST_CHUNK=200;
-let listRows=[], listShown=0, listKey='';
+let listRows=[], listShown=0, listKey='', mineFrom=-1; // mineFrom: the first row of "My airfields in other countries"
 // near the end of the list (600 px) the next chunk is drawn
 list.addEventListener('scroll',()=>{ if(listShown<listRows.length&&list.scrollTop+list.clientHeight>list.scrollHeight-600) moreRows(LIST_CHUNK); },{passive:true});
 function listRow(a){
@@ -1199,7 +1282,10 @@ function listRow(a){
 }
 function moreRows(n){
   const end=Math.min(listRows.length,listShown+n), frag=document.createDocumentFragment();
-  for(let i=listShown;i<end;i++) frag.appendChild(listRow(listRows[i]));
+  for(let i=listShown;i<end;i++){
+    if(i===mineFrom) frag.appendChild(el('h4','elhead',t('mineHead')));
+    frag.appendChild(listRow(listRows[i]));
+  }
   // the results from other countries come after the last row of the shown ones
   if(end===listRows.length&&elseBlock&&!elseBlock.isConnected) frag.appendChild(elseBlock);
   listShown=end;
@@ -1229,7 +1315,8 @@ function elsewhere(s,mode){
   if(s.length<SEARCH_MIN||mode!=='all') return null;
   if(!sIdx) return sFailed?{offline:true}:null;
   const hits=[]; let more=false;
-  for(const r of sIdx){ if(selCC.includes(r.cc)||!r.f.includes(s)) continue; if(hits.length===SEARCH_MAX){ more=true; break; } hits.push(r); }
+  // an own airfield that is already in the list above is not repeated here
+  for(const r of sIdx){ if(selCC.includes(r.cc)||!r.f.includes(s)||(alwaysMine&&ccData[r.cc]&&isMine(r))) continue; if(hits.length===SEARCH_MAX){ more=true; break; } hits.push(r); }
   const exact=r=>r.code.toLowerCase()===s?1:0;
   hits.sort((x,y)=>exact(y)-exact(x));
   return {hits,more};
@@ -1263,18 +1350,19 @@ function elsewhereBlock(res,closed=[]){
   if(res.more) box.append(el('p','elnote',t('searchMore')));
   return box;
 }
-// The count in the header: the whole sentence for title and screen readers, and "+N elsewhere" for landings at
-// airfields of countries that are not shown (a selected country still loading is not counted there yet).
+// The count in the header: the whole sentence for title and screen readers, and "+N elsewhere" for landings that are
+// really missing on the map: own airfields are switched off or their file failed to load (not while it is loading).
 function landingsElsewhere(data){
   const shown=new Set(data.map(a=>a.code)), ex=ccIndex&&ccIndex.exceptions;
   return Object.keys(visited).filter(code=>{
     if(!visited[code]||custom[code]||shown.has(code)) return false;
     const c=countryOfCode(code,ex);
-    return !(c&&selCC.includes(c)&&!ccData[c]);
+    return !(c&&selCC.includes(c)&&!ccData[c])&&!minePending(code);
   }).length;
 }
 function countLabels(data){
   const n=data.filter(a=>visited[a.code]).length, sum=document.getElementById('cntsum'), more=document.getElementById('cntelse');
+  document.getElementById('tot').textContent=data.length; // a mark in another country changes both numbers
   sum.title=t('countTitle')(n,data.length); sum.setAttribute('aria-label',sum.title);
   const k=landingsElsewhere(data);
   more.hidden=!k;
@@ -1285,12 +1373,14 @@ function render(){
   const data=allData();
   document.getElementById('cnt').textContent=data.filter(a=>visited[a.code]).length;
   countLabels(data);
+  scheduleMine();
   const s=fold(q.value.trim()), mode=f.value;
   applyMapFilter(data,mode);
   listRows=data.filter(a=>{
     if(s&&!searchText(a).includes(s)) return false;
     return matchesFilter(a,mode);
   });
+  mineFrom=listRows.findIndex(a=>a.cc&&!selCC.includes(a.cc));
   elseBlock=elsewhereBlock(elsewhere(s,mode),closedHits(s,mode));
   // a redraw after a change keeps as many rows as were shown, so the list does not jump back
   const key=s+'|'+mode, keep=key===listKey?Math.max(LIST_CHUNK,listShown):LIST_CHUNK;
@@ -1335,7 +1425,7 @@ document.addEventListener('click',e=>{ if(menu.classList.contains('on')&&!menu.c
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.classList.contains('on')){ e.preventDefault(); e.stopPropagation(); setMenu(false,true); } },true);
 document.getElementById('acctsyncnow').onclick=()=>document.getElementById('syncbtn').click();
 // Account items of the menu. The admin item only leads to the page, the database decides what it shows.
-const APP_VERSION='landings-v61'; // matches the cache name in sw.js
+const APP_VERSION='landings-v62'; // matches the cache name in sw.js
 function showAccountMenu(){
   document.getElementById('fb').hidden=!account;
   const adminBtn=document.getElementById('adminbtn'); adminBtn.hidden=true;
@@ -1360,7 +1450,7 @@ document.getElementById('syncbtn').title=t('syncTitle');
 document.getElementById('syncbtn').onclick=syncNow;
 syncNow();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&Date.now()-lastSyncOk>15000) syncNow(); });
-window.addEventListener('online',syncNow);
+window.addEventListener('online',()=>{ syncNow(); retryMine(); });
 // updateViaCache 'none': the browser checks sw.js itself on every load, not after its HTTP cache expires.
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 // The running version, so a test can tell an old copy from a new one.

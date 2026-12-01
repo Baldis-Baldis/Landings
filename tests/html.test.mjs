@@ -487,12 +487,13 @@ test('the header count says what it counts: "15 z 166 na mapě", "15 / 166" on p
   assert.match(html, /ccBtn\.onclick=openCC; ccChips\.onclick=openCC;\r?\n.*\r?\ndocument\.getElementById\('cntelse'\)\.onclick=\(\)=>openCC\(\);/);
   // which landings count as elsewhere: not shown, not custom, and not in a selected country still loading
   const fn = html.slice(html.indexOf('function landingsElsewhere('), html.indexOf('function countLabels('));
-  const run = (visited, custom, selCC, ccData) => vm.runInNewContext(`${fn}; landingsElsewhere(data)`, {
-    visited, custom, selCC, ccData, ccIndex: null, data: [{ code: 'LKLB' }, { code: 'C1' }],
+  const run = (visited, custom, selCC, ccData, pending = []) => vm.runInNewContext(`${fn}; landingsElsewhere(data)`, {
+    minePending: c => pending.includes(c), visited, custom, selCC, ccData, ccIndex: null, data: [{ code: 'LKLB' }, { code: 'C1' }],
     countryOfCode: c => (c.startsWith('LK') ? 'CZ' : c.startsWith('LF') ? 'FR' : c.startsWith('ED') ? 'DE' : ''),
   });
   assert.equal(run({ LKLB: {}, C1: {} }, { C1: {} }, ['CZ'], { CZ: [] }), 0, '14 CZ + 1 custom: nothing elsewhere');
-  assert.equal(run({ LKLB: {}, LFOE: {} }, {}, ['CZ'], { CZ: [] }), 1, 'a French landing with France not shown');
+  assert.equal(run({ LKLB: {}, LFOE: {} }, {}, ['CZ'], { CZ: [] }), 1, 'a French landing that is not on the map');
+  assert.equal(run({ LKLB: {}, LFOE: {} }, {}, ['CZ'], { CZ: [] }, ['LFOE']), 0, 'its file is still loading');
   assert.equal(run({ LKLB: {}, EDXX: {} }, {}, ['CZ', 'DE'], { CZ: [] }), 0, 'Germany selected but still loading');
   assert.equal(run({ LKLB: {}, ZZZZ: {} }, {}, ['CZ'], { CZ: [] }), 1, 'a code of no known country');
 });
@@ -517,7 +518,7 @@ const fakeEl = (tag, cls, text) => ({ tag, cls, text: text == null ? '' : String
   append(...x) { this.kids.push(...x); }, setAttribute(k, v) { this.attrs[k] = v; } });
 const allText = n => typeof n === 'string' ? n : n.text + n.kids.map(allText).join('');
 function searchWorld(fetchImpl, selected = ['CZ']) {
-  const ctx = vm.createContext({ CCS: ['CZ', 'FR', 'DE', 'GB'], selCC: selected, renders: 0, fetch: fetchImpl, el: fakeEl, t: k => k,
+  const ctx = vm.createContext({ alwaysMine: true, ccData: {}, isMine: () => false, CCS: ['CZ', 'FR', 'DE', 'GB'], selCC: selected, renders: 0, fetch: fetchImpl, el: fakeEl, t: k => k,
     openElsewhere: (cc, code) => { ctx.opened = cc + ':' + code; } });
   ctx.render = () => { ctx.renders++; };
   vm.runInContext(foldLine + '\n' + searchCode, ctx);
@@ -602,6 +603,8 @@ function peekWorld(selected = ['CZ']) {
   ctx.applyCountries = async () => { ctx.applied = [...ctx.selCC]; };
   ctx.own = {};
   ctx.hasOwnData = a => !!ctx.own[a.code];
+  ctx.wantMarker = a => ctx.selCC.includes(a.cc) && (!a.closed || ctx.hasOwnData(a));
+  ctx.f = { value: 'all' }; ctx.applyMapFilter = () => {};
   ctx.addMarker = a => { ctx.markers[a.code] = marker(a); ctx.added = a.code; };
   ctx.marker = marker;
   vm.runInContext('let peek=null;\n' + peekCode, ctx);
@@ -631,7 +634,7 @@ test('an airfield from another country shows as one temporary marker with its ca
   assert.deepEqual(Object.keys(ctx.markers), []);
   // the new search calls clearPeek, opening another card and removing the country's markers do too
   assert.match(html, /function openCard\(a,opener\)\{\n  if\(peek&&peek\.a\.code!==a\.code\) clearPeek\(\);/);
-  assert.match(html, /onHidden:\(\)=>\{ if\(!cardSheet\.isOpen\(\)\)\{ sheetBody\.textContent=''; sheetA=null; reviewFormFor=null; clearPeek\(\); \} \}/);
+  assert.match(html, /onHidden:\(\)=>\{ if\(!cardSheet\.isOpen\(\)\)\{ sheetBody\.textContent=''; sheetA=null; reviewFormFor=null; clearPeek\(\); scheduleMine\(\); \} \}/);
   assert.match(html, /function dropMarker\(code\)\{\n  if\(peek&&peek\.a\.code===code\)\{ clearPeek\(\); return; \}/);
 });
 
@@ -705,7 +708,7 @@ test('a closed airfield is shown only to whoever has own data on it; the card sa
   assert.match(html, /closedNote:d=>'Closed, no longer in the source'\+\(d\?' \(since '\+d\+'\)':''\)/);
   assert.match(html, /if\(!isCustom&&a\.closed\) html\+=`<div class="closednote">\$\{esc\(closedNote\(a\)\)\}<\/div>`;/);
   // the markers follow the same rule, the temporary one is left alone
-  assert.match(html, /const want=sel&&\(!a\.closed\|\|hasOwnData\(a\)\), has=!!markers\[a\.code\];/);
+  assert.match(html, /function wantMarker\(a\)\{ return selCC\.includes\(a\.cc\)\?\(!a\.closed\|\|hasOwnData\(a\)\):alwaysMine&&isMine\(a\); \}/);
   assert.match(html, /if\(peek&&peek\.a\.code===a\.code\) return;/);
 });
 
