@@ -58,8 +58,19 @@ test('the pairs decided by hand are in the registry as agreed', () => {
   assert.equal(r.BISA.oa_id, 602622, 'BISA is the official code of Sauðárflugvöllur');
   assert.equal(r.BISA.icao, 'BISA');
   assert.equal(r.LEPZ.oa_id, 610895, 'LEPZ stays at Pozo-Cañada, which holds the ICAO code');
-  assert.equal(r['GB-1002'].missing_since, registry.generated, 'closed in OurAirports counts as gone');
+  // the day it first went missing stays, later runs move only `generated` (the workflow runs this test on last
+  // month's data before every update, so it must not depend on the day of the run)
+  assert.equal(r['GB-1002'].missing_since, '2026-11-21', 'closed in OurAirports counts as gone');
   assert.deepEqual(Object.keys(OVERRIDES).sort(), ['BISA', 'LKNABO', 'LKNEPL', 'LKSPAK', 'LKZAHO']);
+});
+
+test('no airfield went missing after the registry was written', () => {
+  assert.match(registry.generated, /^\d{4}-\d{2}-\d{2}$/);
+  for (const [code, a] of Object.entries(registry.airfields)) {
+    if (a.missing_since == null) continue;
+    assert.match(a.missing_since, /^\d{4}-\d{2}-\d{2}$/, code);
+    assert.ok(a.missing_since <= registry.generated, `${code}: missing since ${a.missing_since}, written ${registry.generated}`);
+  }
 });
 
 test('the registry file has one airfield per line, so a monthly change is a few changed lines', () => {
