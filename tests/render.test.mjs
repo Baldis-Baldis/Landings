@@ -131,6 +131,52 @@ test('a list row and the card with every mark show icons, never a raw "${"', () 
   assert.ok(!out.includes('${'), 'raw placeholder in the output: ' + (out.match(/.{30}\$\{.{20}/) || [''])[0]);
 });
 
+// --- a custom strip's card: shown like an airfield, fields only after "Edit airstrip" ---
+const strip = desc => `({code:'CTEST',name:'Louka <i>u lesa</i>',short:'LOUK',lat:50,lon:15,elev:'',town:'',custom:true,desc:${JSON.stringify(desc)},pics:[]})`;
+
+test('a custom strip description: "Key: value" lines in two columns, other lines paragraphs, runway and frequency in the summary', () => {
+  const { run } = boot();
+  const info = JSON.parse(run(`JSON.stringify(customInfo(${JSON.stringify('Dráha: 09/27, 600 m, tráva\n\n  Frekvence: 123,500 MHz \nKontakt: Petr 777 123 456\nPPR nutné, volat den předem\nhttps://example.com/louka\nRWY: 18/36\nPozn.:')}))`));
+  assert.deepEqual(info.items, [
+    { k: 'Dráha', v: '09/27, 600 m, tráva' }, { k: 'Frekvence', v: '123,500 MHz' }, { k: 'Kontakt', v: 'Petr 777 123 456' },
+    { p: 'PPR nutné, volat den předem' }, { p: 'https://example.com/louka' }, { k: 'RWY', v: '18/36' }, { p: 'Pozn.:' },
+  ]);
+  assert.equal(info.sum, '09/27, 600 m, tráva · 123,500 MHz · 18/36');
+  assert.equal(JSON.parse(run(`JSON.stringify(customInfo('Runway: 27\\nFrequency: 122.5'))`)).sum, '27 · 122.5');
+  assert.equal(run(`customInfoBox(${strip('   \n ')})`), null, 'no box without a description');
+});
+
+test('the description box is built with textContent only: markup in it stays text', () => {
+  const { html, run } = boot();
+  const evil = '<img src=x onerror=alert(1)>';
+  const box = run(`customInfoBox(${strip(`Dráha: ${evil}\n${evil}`)})`);
+  const walk = (n, out = []) => { if (!n || typeof n !== 'object') return out; out.push(n); for (const c of n.children || []) walk(c, out); return out; };
+  const nodes = walk(box);
+  assert.equal(box.className, 'ai ci'); assert.equal(box.open, true, 'open');
+  assert.equal(nodes[1].tagName, 'SUMMARY'); assert.equal(nodes[1].textContent, 'Informace o ploše');
+  assert.equal(nodes.filter(n => n.textContent === evil).length, 3, 'summary, the value and the paragraph, as text');
+  assert.ok(!html.some(h => h.includes('<img src=x')), 'never through innerHTML');
+});
+
+test('a custom strip card shows its name and "SHORT · Custom / private", the fields only while editing', () => {
+  const { html, run } = boot();
+  run(`globalThis.__s=${strip('Dráha: 09/27')}; custom.CTEST=__s;`);
+  assert.equal(run('cardMeta(__s)'), 'LOUK · Vlastní / neveřejná');
+  assert.equal(run(`cardMeta({custom:true,short:''})`), 'Vlastní / neveřejná');
+  html.length = 0; const view = run('popup(__s)');
+  assert.equal(view.className, 'pop custom');
+  assert.ok(html.some(h => h.includes('<b></b><div class="m"></div>')), 'name and meta are filled with textContent');
+  assert.ok(!html.some(h => h.includes('name="cname"') || h.includes('name="cdesc"') || h.includes('<i>u lesa')), 'no fields, the name never as markup');
+  html.length = 0; run(`editCustom='CTEST'`); const edit = run('popup(__s)');
+  assert.equal(edit.className, 'pop custom cedit');
+  const page = html.find(h => h.includes('name="cname"'));
+  assert.ok(page && page.includes('name="cshort"') && page.includes('name="cdesc"'), 'name, short code and description');
+  assert.ok(page.includes('Louka &lt;i&gt;u lesa&lt;/i&gt;'), 'escaped in the field');
+  // another card ends editing, a new strip from "+" starts in it
+  run(`openCard({code:'LKXX',name:'X',lat:50,lon:15})`); assert.equal(run('editCustom'), null);
+  run('placeCustom(50.1,15.1)'); assert.match(run('editCustom'), /^C[0-9A-Z]+$/); assert.ok(run('custom[editCustom]'));
+});
+
 test('the legend in the page has the pins, never a raw "${"', () => {
   const page = readFileSync(join(root, 'index.html'), 'utf8');
   const legend = page.match(/<div class="legend">[\s\S]*?<\/div>/)[0];
