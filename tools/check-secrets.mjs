@@ -24,6 +24,7 @@ const BLOCKED_FILES = [
   [/(^|\/)backups\//, 'backup folder'],
   // Notes on infrastructure and risks live in the private backup repository, never here.
   [/(^|\/)CLAUDE\.md$|\.local\.md$/i, 'private notes'],
+  [/(^|\/)docs\/|(^|\/)(historie|architektura|databaze|provoz|napady|CLAUDE-full-[^/]*)\.md$/i, 'private notes'],
 ];
 
 const git = (...args) => execFileSync('git', args, { maxBuffer: 64 * 1024 * 1024 });

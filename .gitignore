@@ -24,6 +24,13 @@ backups/
 # Private notes: infrastructure and risks, kept in the private backup repository
 CLAUDE.md
 *.local.md
+docs/
+historie.md
+architektura.md
+databaze.md
+provoz.md
+napady.md
+CLAUDE-full-*.md
 
 # Supabase CLI local state
 supabase/.temp/

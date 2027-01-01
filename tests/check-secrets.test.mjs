@@ -22,7 +22,9 @@ function staged(name) {
   }
 }
 
-for (const name of ['CLAUDE.md', 'notes.local.md', 'claude.md']) {
+const PRIVATE_DOCS = ['historie.md', 'architektura.md', 'databaze.md', 'provoz.md', 'napady.md', 'CLAUDE-full-2027-01.md'];
+
+for (const name of ['CLAUDE.md', 'notes.local.md', 'claude.md', ...PRIVATE_DOCS, 'tools/Historie.md', 'docs/other.txt', 'tools/docs/a.md']) {
   test(`a forced add of ${name} is refused`, () => {
     const run = staged(name);
     assert.equal(run.status, 1);
@@ -48,9 +50,17 @@ test('ordinary files pass, also names that only contain "local"', () => {
   assert.equal(staged('README.md').status, 0);
   assert.equal(staged('settings.local.json').status, 0);
   assert.equal(staged('localization.js').status, 0);
+  assert.equal(staged('docs.html').status, 0);
+  assert.equal(staged('provoz.mjs').status, 0);
 });
 
 test('.gitignore keeps local secrets out of the repository too', () => {
   const ignore = readFileSync(join(dirname(script), '..', '.gitignore'), 'utf8').split(/\r?\n/);
   for (const rule of ['*.local', 'openaip-key*', '*.local.md']) assert.ok(ignore.includes(rule), rule);
+});
+
+test('.gitignore keeps the private documentation out of the repository too', () => {
+  const ignore = readFileSync(join(dirname(script), '..', '.gitignore'), 'utf8').split(/\r?\n/);
+  const names = PRIVATE_DOCS.map(name => name.replace(/-full-.*/, '-full-*.md'));
+  for (const rule of ['docs/', ...names]) assert.ok(ignore.includes(rule), rule);
 });
