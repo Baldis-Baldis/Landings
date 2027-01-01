@@ -595,7 +595,7 @@ function peekWorld(selected = ['CZ']) {
   const marker = a => { const h = {}; return { _code: a.code, _map: null, on(e, f) { h[e] = f; }, fire(e) { if (h[e]) h[e](); }, addTo(m) { this._map = m; return this; } }; };
   const ctx = vm.createContext({ markers: {}, sheetA: null, ccData: { FR: [A, B] }, CCS: ['CZ', 'FR'], selCC: selected, ccOffer: '', views: 0,
     cardSheet: { isOpen: () => false, close() {} }, allData: () => [], loadCountry: async () => {}, newMarker: marker, style() {},
-    status() {}, t: k => k, document: { activeElement: null } });
+    status() {}, t: k => k, document: { activeElement: null }, routeAdd: null });
   // removing a marker closes its card, as in Leaflet
   ctx.map = { removeLayer(m) { m._map = null; m.fire('popupclose'); }, setView() { ctx.views++; } };
   ctx.openCard = a => { ctx.opened = a.code; };

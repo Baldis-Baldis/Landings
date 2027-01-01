@@ -91,7 +91,7 @@ header .count .cntelse[hidden]{display:none}
 .cstext{flex:1;min-width:0}
 .cshead h2{margin:0;font:700 20px/1.2 'Barlow Condensed',Barlow,sans-serif;color:var(--ink);outline:none;overflow-wrap:anywhere}
 .csmeta{font-size:12.5px;color:var(--ink2);margin-top:2px}
-.csx{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:50%;background:var(--paper);font-size:20px;line-height:1;color:var(--ink2);cursor:pointer}
+.csx,.rtfold{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:50%;background:var(--paper);font-size:20px;line-height:1;color:var(--ink2);cursor:pointer}
 .csbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 16px}
 .cardsheet .csbody .pop{min-width:0}
 .csbody .pop:not(.cedit)>b:first-child,.csbody .pop:not(.cedit)>.m{display:none}
@@ -411,6 +411,45 @@ footer .legal a:hover{text-decoration:underline}
 #authwho:empty{display:none}
 .author{font-size:12.5px;text-align:center;color:var(--ink2);margin:14px 0 10px}
 #authcaptcha{margin-bottom:4px}
+/* measuring a route: the strip above the map, the panel, the numbered points (route.js) */
+.routebar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:4px 8px 4px 14px;background:var(--ink);color:#fff;font:600 14px/1.25 Barlow,sans-serif}
+.routebar[hidden]{display:none}
+.routebar .rbtext{flex:1;min-width:0}
+.routebar button{flex:0 0 auto;min-height:36px;padding:0 14px;border:0;border-radius:6px;background:#fff;color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.routebar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (min-width:900px){.routebar{flex:0 0 100%}#app.maponly .routebar{flex:0 0 auto}}
+.routesheet.win{top:calc(var(--hh,56px) + 54px);left:60px;right:auto;bottom:auto;width:min(370px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - var(--hh,56px) - 70px);border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.4);transition:none}
+.routesheet.win .csgrip{display:none}
+.routesheet.win .cshead{cursor:default;padding-top:12px;touch-action:auto}
+.routesheet.win.mini .csbody{display:none}
+.routesheet.mini:not(.win) .cshead{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.routesheet .csmeta{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.routesheet .rtclose{order:3}
+.rtundo{flex:0 0 auto;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--ink);font:600 13px Barlow,sans-serif;cursor:pointer}
+.rtundo:disabled{opacity:.5;cursor:default}
+.routesheet .csbody{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.routesheet p{margin:0}
+.rtmsg{min-height:18px;padding:4px 0;font-size:12.5px;color:var(--ink2)}
+.rtstart{padding:6px 0 10px;font-size:14px}
+.rtleg{padding:8px 0;border-top:1px solid var(--line)}
+.rtname{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.rtval{font-size:13.5px;font-variant-numeric:tabular-nums}
+.rtnote{padding-top:6px;font-size:12px;line-height:1.4;color:var(--ink2)}
+.rtlegs+.rtnote{border-top:1px solid var(--line)}
+.rtwarn{font-weight:600}
+.rtpt span{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border:2px solid #fff;border-radius:11px;background:var(--ink);color:#fff;font:700 12px/18px Barlow,sans-serif;text-align:center;white-space:nowrap}
+.spd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.spdl{font:600 14px Barlow,sans-serif}
+.spdi{width:72px;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:600 15px Barlow,sans-serif}
+.spdi[aria-invalid=true]{border-color:#B3261E}
+.spdu{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.spdu button,#menu .spdu button{min-height:34px;padding:0 10px;border:0;border-radius:0;background:#fff;color:var(--ink2);font:600 13px Barlow,sans-serif;cursor:pointer}
+.spdu button[aria-pressed=true],#menu .spdu button[aria-pressed=true]{background:var(--ink);color:#fff}
+.spderr{flex:0 0 100%;margin:0;font-size:12.5px;color:#B3261E}
+.spderr:empty{display:none}
+.menuspeed{padding:8px 12px}
+.pop .measure{display:block;margin:0 0 10px}
+@media (max-width:899px){body.routeopen #list{padding-bottom:110px}}
 /* Phones: outside the map the page only scrolls, neither a double tap nor two fingers zoom it (wish of the owner,
    8. 11. 2026). The viewport meta stays without maximum-scale, so the iOS Magnifier and browser zoom settings still work.
    The map keeps its own gestures from Leaflet's rules. Fields need at least 16 px, iOS Safari zooms on focus otherwise. */
@@ -421,7 +460,8 @@ html,body,header,.side,#list,footer,.sheet,.csbody,button,a,label,summary,input,
 <body>
 <div id="app">
 <header><h1 data-i data-t="title"></h1><div class="brand" aria-label="MyLandings"><span class="word">My<span>Landings</span></span><svg width="150" height="20" viewBox="0 -3 150 20" aria-hidden="true"><defs><symbol id="lplane" viewBox="0 0 24 24"><path d="M12 1.5c.9 0 1.4.9 1.4 2.2V9l8.1 2.6c.3.1.5.4.5.7v1.1c0 .3-.3.5-.6.4L13.4 12v5.3l2.6 1.7c.2.1.3.3.3.5v.8c0 .3-.3.5-.6.4L12 19.9l-3.7.8c-.3.1-.6-.1-.6-.4v-.8c0-.2.1-.4.3-.5l2.6-1.7V12l-8 1.8c-.3.1-.6-.1-.6-.4v-1.1c0-.3.2-.6.5-.7L10.6 9V3.7c0-1.3.5-2.2 1.4-2.2z"/></symbol></defs><rect x="0" y="3" width="150" height="8" rx="1.5" fill="var(--ink)"/><g fill="#fff"><rect x="4" y="5" width="1.6" height="4"/><rect x="7" y="5" width="1.6" height="4"/><rect x="10" y="5" width="1.6" height="4"/><rect x="138.4" y="5" width="1.6" height="4"/><rect x="141.4" y="5" width="1.6" height="4"/><rect x="144.4" y="5" width="1.6" height="4"/></g><line x1="20" y1="7" x2="130" y2="7" stroke="#fff" stroke-width="1" stroke-dasharray="7 5"/><use href="#lplane" x="53" y="-4" width="22" height="22" fill="var(--done)" stroke="var(--paper)" stroke-width="1.2" transform="rotate(90 64 7)"/></svg></div><div class="count"><span id="cntsum" role="img"><span id="cnt">0</span><small><span class="ofw" data-i data-t="of"></span><span class="ofs">/</span> <span id="tot">0</span><span class="onmap"> <span data-i data-t="onMap"></span></span></small></span><button type="button" id="cntelse" class="cntelse" hidden></button></div>
-<div class="lang"><button data-l="cs">CZ</button><button data-l="en">EN</button></div><button id="acctbtn" class="acctbtn guest" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg class="acctic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="acctav" class="acctav" aria-hidden="true"></span><span id="acctname" class="acctname"></span><span id="acctshort" class="acctshort" aria-hidden="true"></span></button><div id="menu" role="dialog" aria-labelledby="acctwho"><div class="accthead"><span id="acctav2" class="acctav big" aria-hidden="true"></span><div class="accttext"><div id="acctwho" class="acctwho"></div><div id="acctmail" class="acctmail"></div></div></div><p id="acctguest" class="acctguest" data-i data-t="acctGuest"></p><button id="auth" type="button" hidden></button><div id="acctsync" class="acctsync" hidden><span id="acctsyncst"></span><button id="acctsyncnow" type="button" data-i data-t="syncNow"></button></div><button id="acctexport" type="button" hidden></button><button id="exp" type="button" data-i data-t="export"></button><button id="imp" type="button" data-i data-t="import"></button><button id="fb" type="button" data-i data-t="feedback" hidden></button><button id="adminbtn" type="button" data-i data-t="admin" hidden></button><a href="about.html" data-i data-t="aboutMenu">O aplikaci</a><a href="terms.html" data-i data-t="termsMenu">Podmínky použití</a><a href="privacy.html" data-i data-t="privacyMenu">Ochrana osobních údajů</a><div class="src" data-i data-t="src"></div><div class="src" id="appver"></div><div class="src copy">© 2026 MyLandings</div><button id="acctout" class="acctout" type="button" hidden></button></div></header>
+<div class="lang"><button data-l="cs">CZ</button><button data-l="en">EN</button></div><button id="acctbtn" class="acctbtn guest" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg class="acctic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="acctav" class="acctav" aria-hidden="true"></span><span id="acctname" class="acctname"></span><span id="acctshort" class="acctshort" aria-hidden="true"></span></button><div id="menu" role="dialog" aria-labelledby="acctwho"><div class="accthead"><span id="acctav2" class="acctav big" aria-hidden="true"></span><div class="accttext"><div id="acctwho" class="acctwho"></div><div id="acctmail" class="acctmail"></div></div></div><p id="acctguest" class="acctguest" data-i data-t="acctGuest"></p><button id="auth" type="button" hidden></button><div id="acctsync" class="acctsync" hidden><span id="acctsyncst"></span><button id="acctsyncnow" type="button" data-i data-t="syncNow"></button></div><button id="acctexport" type="button" hidden></button><button id="exp" type="button" data-i data-t="export"></button><button id="imp" type="button" data-i data-t="import"></button><div id="menuspeed" class="menuspeed"></div><button id="fb" type="button" data-i data-t="feedback" hidden></button><button id="adminbtn" type="button" data-i data-t="admin" hidden></button><a href="about.html" data-i data-t="aboutMenu">O aplikaci</a><a href="terms.html" data-i data-t="termsMenu">Podmínky použití</a><a href="privacy.html" data-i data-t="privacyMenu">Ochrana osobních údajů</a><div class="src" data-i data-t="src"></div><div class="src" id="appver"></div><div class="src copy">© 2026 MyLandings</div><button id="acctout" class="acctout" type="button" hidden></button></div></header>
+<div id="routebar" class="routebar" hidden><span class="rbtext" role="status"></span><button type="button"></button></div>
 <div id="map"><div class="ccbar" id="ccbar"><button id="ccbtn" class="ccbtn" type="button"></button><span id="ccchips"></span></div><div id="homehint" class="homehint" hidden><span data-i data-t="homeHint"></span><button type="button" class="hhpick" data-i data-t="homePick"></button><button type="button" class="hhx" aria-label="×">×</button></div></div>
 <div class="side">
 <div class="tools">
@@ -445,6 +485,7 @@ html,body,header,.side,#list,footer,.sheet,.csbody,button,a,label,summary,input,
 <button id="authexport" type="button" data-a="exportData" hidden></button><button id="authdelete" type="button" data-a="deleteAccount" hidden></button><button id="authout" type="button" data-a="signOut" hidden></button><button id="authclose" type="button" data-a="close"></button></dialog>
 <div id="lightbox"><img alt="" draggable="false"><button type="button" class="lbclose" aria-label="Zavřít">×</button><button type="button" class="lbnav lbprev" aria-label="Předchozí">‹</button><button type="button" class="lbnav lbnext" aria-label="Další">›</button><div class="lbcnt"></div><div class="lbhint" data-i data-t="photoHint" hidden></div></div>
 <div id="cardsheet" class="sheet cardsheet" hidden role="dialog" aria-labelledby="cstitle"><div class="csgrip" aria-hidden="true"><span></span></div><div class="cshead"><div class="cstext"><h2 id="cstitle" tabindex="-1"></h2><div class="csmeta"></div></div><button type="button" class="csx" aria-label="×">×</button></div><div class="csbody"></div><div class="csattr"></div></div>
+<div id="routesheet" class="sheet routesheet" hidden role="dialog" aria-labelledby="rttitle"><div class="csgrip" aria-hidden="true"><span></span></div><div class="cshead"><div class="cstext"><h2 id="rttitle" tabindex="-1" data-i data-t="route"></h2><div class="csmeta" aria-live="polite"></div></div><button type="button" class="rtundo"></button><button type="button" class="rtfold">▾</button><button type="button" class="csx rtclose">×</button></div><div class="csbody"></div></div>
 <div id="ccback" class="ccback" hidden></div>
 <div id="ccsheet" class="sheet ccsheet" hidden role="dialog" aria-labelledby="cctitle"><div class="csgrip" aria-hidden="true"><span></span></div><div class="cshead"><div class="cstext"><h2 id="cctitle" tabindex="-1" data-i data-t="ccTitle"></h2></div><button type="button" class="csx ccx" aria-label="Zavřít">×</button></div><div class="cctop"><label class="ccgroup"><input type="checkbox" class="ccgroupcb" name="ccgroup" checked><span data-i data-t="ccGroup"></span></label><p class="ccmany" data-i data-t="ccMany" hidden></p><label class="ccgroup"><input type="checkbox" class="ccmycb" name="ccmy" checked><span data-i data-t="mineAlways"></span></label><p class="cchomehint" data-i data-t="homePanelHint" hidden></p><input type="search" class="ccq" name="ccq" autocomplete="off"><div class="ccpicks"></div></div><div class="csbody"><div class="cclist"></div></div><div class="ccfoot"><span class="cchint" data-i data-t="ccHint"></span><button type="button" class="ccdone" data-i data-t="ccDone"></button></div></div>
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -453,6 +494,7 @@ html,body,header,.side,#list,footer,.sheet,.csbody,button,a,label,summary,input,
 <script src="sheet.js"></script>
 <script src="viewer.js"></script>
 <script src="app.js"></script>
+<script src="route.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="sync.js"></script>

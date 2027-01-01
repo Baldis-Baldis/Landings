@@ -37,7 +37,7 @@ function world({ visited = {}, flags = {}, custom = {}, selCC = ['CZ'], stored =
   const store = new Map(Object.entries(stored)), timers = [];
   const ctx = {
     visited, flags, custom, selCC, photos: {}, ccData: { CZ: files.CZ }, CCS: Object.keys(files), ccIndex: null,
-    markers: {}, peek: null, sheetA: null, cluster: null, flat: null, open: null, asked: [], down: new Set(down), renders: 0,
+    markers: {}, peek: null, routeAdd: null, sheetA: null, cluster: null, flat: null, open: null, asked: [], down: new Set(down), renders: 0,
     grouped: new Set(), f: { value: 'all' }, navigator: { onLine: true }, document: { activeElement: null }, t: k => k, status() {},
     localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) },
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: id => { if (timers[id - 1]) timers[id - 1].fn = null; },
